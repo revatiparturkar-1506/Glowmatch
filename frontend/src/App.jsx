@@ -1,8 +1,5 @@
-const products = [
-  { name: 'Gentle Cleanser', price: 299, use: 'Washes off dirt and oil.' },
-  { name: 'Daily Moisturizer', price: 399, use: 'Helps skin feel soft.' },
-  { name: 'Light Sunscreen', price: 449, use: 'Helps protect from the sun.' },
-]
+
+import Catalogue from './Catalogue'
 
 const steps = ['Answer a short quiz', 'Get matching products', 'Pick what fits your budget']
 
@@ -26,19 +23,7 @@ export default function App() {
         <a href="#how" className={button}>Take the quiz</a>
       </header>
 
-      <section id="products" className="mx-auto max-w-5xl px-6 py-16">
-        <h2 className="mb-6 font-serif text-3xl">Explore products</h2>
-        <div className="grid gap-6 md:grid-cols-3">
-          {products.map((p) => (
-            <article key={p.name} className={card}>
-              <span className="text-xs text-[#9f5f68]">SAMPLE PRODUCT</span>
-              <h3 className="mt-2 text-lg font-semibold">{p.name}</h3>
-              <p className="my-2">{p.use}</p>
-              <b>₹{p.price}</b>
-            </article>
-          ))}
-        </div>
-      </section>
+      <Catalogue />
 
       <section id="how" className="bg-[#f2eae1] px-6 py-16">
         <h2 className="mb-6 text-center font-serif text-3xl">How it works</h2>
