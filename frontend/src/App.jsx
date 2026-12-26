@@ -1,5 +1,5 @@
-
 import Catalogue from './Catalogue'
+import Quiz from './Quiz'
 
 const steps = ['Answer a short quiz', 'Get matching products', 'Pick what fits your budget']
 
@@ -20,10 +20,11 @@ export default function App() {
       <header className="bg-[#f6dfdf] px-6 py-20 text-center">
         <h1 className="font-serif text-4xl">Your beauty. Your budget. Your perfect match.</h1>
         <p className="my-6">Simple skincare help for beginners.</p>
-        <a href="#how" className={button}>Take the quiz</a>
+        <a href="#quiz" className={button}>Take the quiz</a>
       </header>
 
       <Catalogue />
+      <Quiz />
 
       <section id="how" className="bg-[#f2eae1] px-6 py-16">
         <h2 className="mb-6 text-center font-serif text-3xl">How it works</h2>
@@ -34,7 +35,6 @@ export default function App() {
             </li>
           ))}
         </ol>
-        <p className="mt-6 text-center text-sm">The quiz is coming soon.</p>
       </section>
 
       <footer className="p-6 text-center text-sm">
