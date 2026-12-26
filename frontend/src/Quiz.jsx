@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { products } from './products'
 
 const questions = [
   { key: 'goal', text: 'What do you want most?', options: ['Clean skin', 'Soft skin', 'Sun protection', 'Not sure'] },
@@ -8,12 +9,38 @@ const questions = [
   { key: 'ingredient', text: 'Any ingredient preference?', options: ['Fragrance-free', 'Alcohol-free', 'No preference'] },
 ]
 
+const limits = { 'Under ₹300': 300, 'Under ₹500': 500, 'Any budget': Infinity }
+const goals = { 'Clean skin': 'Cleanser', 'Soft skin': 'Moisturizer', 'Sun protection': 'Sunscreen' }
 const button = 'rounded-full border bg-white px-5 py-3 hover:bg-[#f6dfdf]'
+
+function recommend(a) {
+  return products
+    .filter((p) => p.price < limits[a.budget])
+    .filter((p) => a.category === 'Not sure' || p.category === a.category)
+    .filter((p) => a.ingredient !== 'Fragrance-free' || p.fragranceFree)
+    .filter((p) => a.ingredient !== 'Alcohol-free' || p.alcoholFree)
+    .map((p) => {
+      const reasons = ['fits your budget']
+      let score = 0
+      if (goals[a.goal] === p.category) {
+        score += 2
+        reasons.push('matches your goal')
+      }
+      if (p.feel.includes(a.feel)) {
+        score += 1
+        reasons.push('matches your skin feel')
+      }
+      return { ...p, score, reasons }
+    })
+    .sort((x, y) => y.score - x.score || x.price - y.price)
+    .slice(0, 3)
+}
 
 export default function Quiz() {
   const [step, setStep] = useState(0)
   const [answers, setAnswers] = useState({})
   const question = questions[step]
+  const matches = question ? [] : recommend(answers)
 
   function choose(option) {
     setAnswers({ ...answers, [question.key]: option })
@@ -36,11 +63,15 @@ export default function Quiz() {
         </>
       ) : (
         <>
-          <p className="mb-4 text-xl">Your answers</p>
-          {questions.map((q) => (
-            <p key={q.key}>{q.text} <b>{answers[q.key]}</b></p>
+          <p className="mb-4 text-xl">Your matches (sample data)</p>
+          {matches.map((p) => (
+            <article key={p.name} className="mb-4 rounded-2xl bg-white p-6 shadow-sm">
+              <h3 className="text-lg font-semibold">{p.name} · ₹{p.price}</h3>
+              <p className="text-sm">Why: {p.reasons.join(', ')}</p>
+            </article>
           ))}
-          <button className={`${button} mt-6`} onClick={() => setStep(0)}>Start again</button>
+          {matches.length === 0 && <p>No match. Try a higher budget or another preference.</p>}
+          <button className={`${button} mt-4`} onClick={() => setStep(0)}>Start again</button>
         </>
       )}
     </section>

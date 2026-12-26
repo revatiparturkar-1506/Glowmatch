@@ -1,13 +1,5 @@
 import { useState } from 'react'
-
-const products = [
-  { name: 'Gentle Cleanser', brand: 'Sample Brand A', category: 'Cleanser', price: 299 },
-  { name: 'Foam Face Wash', brand: 'Sample Brand B', category: 'Cleanser', price: 249 },
-  { name: 'Daily Moisturizer', brand: 'Sample Brand A', category: 'Moisturizer', price: 399 },
-  { name: 'Gel Moisturizer', brand: 'Sample Brand C', category: 'Moisturizer', price: 499 },
-  { name: 'Light Sunscreen', brand: 'Sample Brand B', category: 'Sunscreen', price: 449 },
-  { name: 'Matte Sunscreen', brand: 'Sample Brand C', category: 'Sunscreen', price: 549 },
-]
+import { products } from './products'
 
 const box = 'rounded-full border bg-white px-4 py-2'
 
