@@ -41,6 +41,7 @@ export default function Quiz() {
   const [answers, setAnswers] = useState({})
   const question = questions[step]
   const matches = question ? [] : recommend(answers)
+  if (!question) localStorage.setItem('quiz', JSON.stringify({answers, matches: matches.map((p) => p.name) }))
 
   function choose(option) {
     setAnswers({ ...answers, [question.key]: option })
