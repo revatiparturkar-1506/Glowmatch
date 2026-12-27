@@ -1,7 +1,11 @@
 import sqlite3
 from flask import Flask, jsonify
 
-app = Flask(__name__)
+app = Flask(__name__, static_folder="../frontend/dist", static_url_path="")
+
+@app.get("/")
+def home():
+    return app.send_static_file("index.html")
 
 PRODUCTS = [
     ("Gentle Cleanser", "Sample Brand A", "Cleanser", 299, "Dry,Both", 1, 1, "Glycerin,Coco-Glucoside,Aloe Vera"),
