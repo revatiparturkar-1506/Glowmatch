@@ -1,6 +1,7 @@
 import Catalogue from './Catalogue'
 import Quiz from './Quiz'
 import Ingredients from './Ingredients'
+import Budget from './Budget'
 
 const steps = ['Answer a short quiz', 'Get matching products', 'Pick what fits your budget']
 
@@ -12,8 +13,9 @@ export default function App() {
     <div className="min-h-screen bg-[#fbf7f0] text-[#3b2b26]">
       <nav className="flex flex-wrap justify-between gap-4 p-6">
         <b className="text-xl">GlowMatch</b>
-        <div className="flex gap-4">
+        <div className="flex flex-wrap gap-4">
           <a href="#products">Products</a>
+          <a href="#budget">Budget</a>
           <a href="#ingredients">Ingredients</a>
           <a href="#how">How it works</a>
         </div>
@@ -27,6 +29,7 @@ export default function App() {
 
       <Catalogue />
       <Quiz />
+      <Budget />
       <Ingredients />
 
       <section id="how" className="bg-[#f2eae1] px-6 py-16">
