@@ -14,6 +14,16 @@ A skincare recommendation web app for beginners.
 
 
 
+\## Screenshots
+
+!\[Ingredient explorer](screenshots/ingredients.png)
+
+!\[Quiz results](screenshots/quiz.png)
+
+!\[Dashboard](screenshots/dashboard.png)
+
+
+
 \## Features
 
 \- Beauty quiz with explained recommendations
@@ -73,4 +83,10 @@ Frontend (new terminal):
 \- Wishlist and quiz answers are saved only in your browser
 
 \- Preference-based suggestions, not medical advice
+
+
+
+
+
+
 
