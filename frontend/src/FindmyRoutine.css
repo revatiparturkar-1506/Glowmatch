@@ -1,0 +1,153 @@
+
+.routine-page {
+  max-width: 850px;
+  margin: 50px auto;
+  padding: 24px;
+  color: #352b30;
+}
+
+.routine-heading,
+.results-heading {
+  text-align: center;
+  margin-bottom: 42px;
+}
+
+.routine-eyebrow,
+.step-number,
+.product-category {
+  color: #b56c83;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 2px;
+}
+
+.routine-heading h1 {
+  font-size: clamp(30px, 5vw, 46px);
+  margin: 14px 0;
+}
+
+.routine-heading p,
+.routine-step p,
+.results-heading p {
+  color: #83777c;
+  line-height: 1.6;
+}
+
+.routine-form,
+.routine-results {
+  display: grid;
+  gap: 22px;
+}
+
+.routine-step,
+.routine-group {
+  background: #fff9fa;
+  border: 1px solid #f0dfe4;
+  border-radius: 20px;
+  padding: 25px;
+}
+
+.routine-step h2,
+.routine-group h3 {
+  margin: 12px 0 6px;
+}
+
+.routine-options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 20px;
+}
+
+.option {
+  border: 1px solid #e8cbd5;
+  border-radius: 30px;
+  background: white;
+  color: #55444b;
+  padding: 11px 17px;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.option:hover,
+.option.active {
+  background: #b56c83;
+  color: white;
+  border-color: #b56c83;
+}
+
+.find-button {
+  border: none;
+  border-radius: 30px;
+  padding: 15px 25px;
+  background: #a95f78;
+  color: white;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.find-button:hover {
+  background: #87465e;
+  transform: translateY(-2px);
+}
+
+.find-button:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.product-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  background: white;
+  border: 1px solid #f0dfe4;
+  border-radius: 15px;
+  padding: 18px;
+  margin-top: 12px;
+}
+
+.product-card h4 {
+  margin: 7px 0;
+}
+
+.product-card p,
+.product-card small {
+  color: #82747a;
+}
+
+.product-card strong {
+  white-space: nowrap;
+  color: #a95f78;
+}
+
+.routine-total {
+  text-align: right;
+  font-weight: 700;
+  margin-top: 18px;
+}
+
+.routine-note {
+  color: #82747a;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+@media (max-width: 600px) {
+  .routine-page {
+    padding: 16px;
+    margin: 25px auto;
+  }
+
+  .routine-step,
+  .routine-group {
+    padding: 18px;
+  }
+
+  .product-card {
+    align-items: flex-start;
+  }
+}
