@@ -3,6 +3,7 @@ import Quiz from './Quiz'
 import Ingredients from './Ingredients'
 import Budget from './Budget'
 import Dashboard from './Dashboard'
+import Creators from './Creators'
 
 const steps = ['Answer a short quiz', 'Get matching products', 'Pick what fits your budget']
 
@@ -20,6 +21,7 @@ export default function App() {
           <a href="#ingredients">Ingredients</a>
           <a href="#Dashboard">Dashboard</a>
           <a href="#how">How it works</a>
+          <a href="#creators">For brands</a>
         </div>
       </nav>
 
@@ -34,6 +36,7 @@ export default function App() {
       <Budget />
       <Ingredients />
       <Dashboard />
+      <Creators />
 
       <section id="how" className="bg-[#f2eae1] px-6 py-16">
         <h2 className="mb-6 text-center font-serif text-3xl">How it works</h2>
