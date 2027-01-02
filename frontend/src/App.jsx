@@ -36,7 +36,7 @@ export default function App() {
       <Budget />
       <Ingredients />
       <Dashboard />
-      <Find My Routine />
+      <FindmyRoutine />
 
       <section id="how" className="bg-[#f2eae1] px-6 py-16">
         <h2 className="mb-6 text-center font-serif text-3xl">How it works</h2>

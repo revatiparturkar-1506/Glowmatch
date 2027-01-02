@@ -139,7 +139,7 @@ export default function FindMyRoutine() {
   }
 
   return (
-    <main className="routine-page">
+    <main id="routine" className="routine-page">
       <section className="routine-heading">
         <span className="routine-eyebrow">YOUR PERSONAL SKINCARE GUIDE</span>
         <h1>Let's find your routine ✨</h1>
