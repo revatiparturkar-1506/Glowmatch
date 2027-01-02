@@ -1,6 +1,6 @@
 
 import { useMemo, useState } from "react";
-import "./FindMyRoutine.css";
+import "./FindmyRoutine.css";
 
 const products = [
   {
